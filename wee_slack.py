@@ -4679,6 +4679,9 @@ def unfurl_blocks(blocks):
                             ),
                             level=4,
                         )
+            elif block["type"] == "header":
+                if "text" in block:
+                    block_text.append("# " + unfurl_block_element(block["text"]))
             else:
                 block_text.append(
                     colorize_string(

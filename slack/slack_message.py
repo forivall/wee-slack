@@ -1195,6 +1195,16 @@ class SlackMessage:
                                     )
                                 ]
                             )
+                elif block["type"] == "header":
+                    if "text" in block:
+                        item = block["text"]
+                        block_lines.append(
+                            [
+                                "# " + unhtmlescape(item)
+                                if isinstance(item, str)
+                                else item
+                            ]
+                        )
                 else:
                     text = f'<Unsupported block type "{block["type"]}">'
                     block_lines.append(
